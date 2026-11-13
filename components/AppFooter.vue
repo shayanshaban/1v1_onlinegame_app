@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
         <!-- Brand -->
         <div class="text-center lg:text-left">
           <a href="#" class="inline-flex items-center gap-2.5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-lg">🎮</span>
+            <img src="/logo.png" class="size-9" alt="">
             <span class="text-xl font-extrabold text-white">Play<span class="text-violet-400">Verse</span></span>
           </a>
           <p class="mt-2 text-sm text-slate-500">More Games. More Fun.</p>

@@ -41,54 +41,7 @@
 
       <!-- Visual collage -->
       <div class="relative hidden lg:block" aria-hidden="true">
-        <div class="absolute -inset-10 rounded-[3rem] bg-gradient-to-tr from-indigo-600/25 via-violet-600/15 to-fuchsia-600/10 blur-3xl" />
-
-        <div class="relative mx-auto max-w-[560px] px-4 pb-10 pt-16">
-          <span class="absolute left-1/2 top-0 -translate-x-1/2 text-3xl">👑</span>
-
-          <!-- deco cubes -->
-          <span class="absolute right-6 top-12 h-4 w-4 rotate-12 rounded-md bg-violet-500/40" />
-          <span class="absolute -left-3 top-32 h-3 w-3 -rotate-12 rounded bg-indigo-500/50" />
-          <span class="absolute bottom-2 left-8 h-4 w-4 rotate-45 rounded-md bg-fuchsia-500/40" />
-          <span class="absolute -right-3 bottom-20 h-3 w-3 rounded bg-violet-400/40" />
-
-          <!-- game boards -->
-          <div class="grid grid-cols-3 items-center gap-5">
-            <div class="translate-y-7 -rotate-6 rounded-2xl border border-white/10 bg-night-700/90 p-2 shadow-2xl shadow-black/50">
-              <img src="https://picsum.photos/seed/pv-tictactoe/320/320" alt="" class="h-36 w-full rounded-xl object-cover" loading="lazy" />
-            </div>
-            <div class="z-10 rounded-2xl border border-violet-400/40 bg-night-700 p-2 shadow-2xl shadow-violet-950/60">
-              <img src="https://picsum.photos/seed/pv-rps/320/320" alt="" class="h-36 w-full rounded-xl object-cover" loading="lazy" />
-            </div>
-            <div class="translate-y-7 rotate-6 rounded-2xl border border-white/10 bg-night-700/90 p-2 shadow-2xl shadow-black/50">
-              <img src="https://picsum.photos/seed/pv-connect4/320/320" alt="" class="h-36 w-full rounded-xl object-cover" loading="lazy" />
-            </div>
-          </div>
-
-          <!-- VS badge -->
-          <div class="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-            <div class="flex h-20 w-20 items-center justify-center rounded-full border-4 border-night bg-gradient-to-br from-violet-500 to-indigo-600 text-2xl font-black italic text-white shadow-xl shadow-violet-900/50 ring-4 ring-violet-500/20">
-              VS
-            </div>
-          </div>
-
-          <!-- player tags -->
-          <div class="absolute -left-2 top-3 z-20 flex items-center gap-3 rounded-2xl border border-violet-400/30 bg-night-700/95 py-3 pl-3 pr-5 shadow-xl backdrop-blur">
-            <img src="https://i.pravatar.cc/80?img=12" alt="" class="h-10 w-10 rounded-full ring-2 ring-violet-400/60" loading="lazy" />
-            <div>
-              <p class="text-sm font-bold text-white">Player274</p>
-              <p class="text-xs font-semibold text-amber-400">🏆 1220</p>
-            </div>
-          </div>
-
-          <div class="absolute -right-2 top-28 z-20 flex items-center gap-3 rounded-2xl border border-white/10 bg-night-700/95 py-3 pl-3 pr-5 shadow-xl backdrop-blur">
-            <img src="https://i.pravatar.cc/80?img=59" alt="" class="h-10 w-10 rounded-full ring-2 ring-sky-400/60" loading="lazy" />
-            <div>
-              <p class="text-sm font-bold text-white">NakoMaster</p>
-              <p class="text-xs font-semibold text-amber-400">🏆 1180</p>
-            </div>
-          </div>
-        </div>
+        <img src="/images/landing_image.png" alt="">
       </div>
     </div>
   </section>

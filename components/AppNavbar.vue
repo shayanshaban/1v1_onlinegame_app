@@ -14,7 +14,7 @@ const mobileOpen = ref(false)
     <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <!-- Logo -->
       <a href="#" class="flex items-center gap-2.5">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-lg shadow-glow-violet">🎮</span>
+        <img src="/logo.png" class="size-9" alt="">
         <span class="text-xl font-extrabold tracking-tight text-white">
           Play<span class="text-violet-400">Verse</span>
         </span>

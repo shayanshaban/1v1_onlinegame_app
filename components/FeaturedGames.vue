@@ -4,25 +4,25 @@ const games = [
     title: 'Tic-Tac-Toe',
     description: 'A classic game of strategy. Get 3 in a row and win!',
     players: 2,
-    image: 'https://picsum.photos/seed/pv-tictactoe/640/420',
+    image: '/tic_tac_toe.png',
   },
   {
     title: 'Rock Paper Scissors',
     description: 'Simple rules, endless fun. Choose wisely!',
     players: 2,
-    image: 'https://picsum.photos/seed/pv-rps/640/420',
+    image: '/rock_paper_scissors.png',
   },
   {
     title: 'Connect Four',
     description: 'Drop your discs and be the first to get four in a row!',
     players: 2,
-    image: 'https://picsum.photos/seed/pv-connect4/640/420',
+    image: '/connect_four.png',
   },
 ]
 </script>
 
 <template>
-  <section id="games" class="bg-night-800 py-20 bg-night">
+  <section id="games" class="bg-night-800 py-20 ">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
