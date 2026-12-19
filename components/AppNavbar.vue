@@ -1,12 +1,28 @@
 <script setup>
+const { $axios } = useNuxtApp()
 const links = [
-  { label: 'Home', href: '#', active: true },
+  { label: 'Home', href: '/', active: true },
   { label: 'Games', href: '#games', active: false },
   { label: 'Leaderboard', href: '#', active: false },
   { label: 'Profile', href: '#', active: false },
 ]
 
 const mobileOpen = ref(false)
+
+// Check if user is authenticated
+const authToken = useCookie('auth_token')
+const isAuthenticated = computed(() => !!authToken.value)
+
+// Logout handler
+const handleLogout = async () => {
+  try {
+    await $axios.post('/auth/logout')
+    authToken.value = null
+    navigateTo('/login')
+  } catch (error) {
+    console.error('Failed to Logout:', error)
+  }
+}
 </script>
 
 <template>
@@ -37,8 +53,29 @@ const mobileOpen = ref(false)
 
       <!-- Desktop actions -->
       <div class="hidden items-center gap-3 md:flex">
-        <a href="#" class="rounded-xl border border-white/15 px-5 py-2 text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">Login</a>
-        <a href="#" class="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white shadow-glow-violet transition hover:bg-primary-dark">Sign Up</a>
+        <!-- Not authenticated -->
+        <Transition mode="out-in">
+          <!-- Not authenticated -->
+          <div v-if="!isAuthenticated" class="flex items-center gap-3">
+            <a href="/login" class="rounded-xl border border-white/15 px-5 py-2 text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">Login</a>
+            <a href="/register" class="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white shadow-glow-violet transition hover:bg-primary-dark">Sign Up</a>
+          </div>
+          <!-- Authenticated -->
+          <div v-else class="flex items-center gap-3">
+            <a href="#" class="rounded-xl border border-white/15 px-5 py-2 text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
+              <svg class="w-4 h-4 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+              </svg>
+              Account
+            </a>
+            <button
+              @click="handleLogout"
+              class="rounded-xl bg-red-500/20 px-5 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/30 border border-red-500/20"
+            >
+              Logout
+            </button>
+          </div>
+        </Transition>
       </div>
 
       <!-- Mobile toggle -->
@@ -67,8 +104,26 @@ const mobileOpen = ref(false)
         </li>
       </ul>
       <div class="mt-4 flex gap-3">
-        <a href="#" class="flex-1 rounded-xl border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-white">Login</a>
-        <a href="#" class="flex-1 rounded-xl bg-primary px-5 py-2.5 text-center text-sm font-semibold text-white">Sign Up</a>
+        <!-- Not authenticated -->
+        <template v-if="!isAuthenticated">
+          <a href="/login" class="flex-1 rounded-xl border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-white">Login</a>
+          <a href="/register" class="flex-1 rounded-xl bg-primary px-5 py-2.5 text-center text-sm font-semibold text-white shadow-glow-violet transition hover:bg-primary-dark">Sign Up</a>
+        </template>
+        <!-- Authenticated -->
+        <template v-else>
+          <a href="#" class="flex-1 rounded-xl border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
+            <svg class="w-4 h-4 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+            </svg>
+            Menu
+          </a>
+          <button
+            @click="handleLogout"
+            class="flex-1 rounded-xl bg-red-500/20 px-5 py-2.5 text-center text-sm font-semibold text-red-400 transition hover:bg-red-500/30 border border-red-500/20"
+          >
+            Logout
+          </button>
+        </template>
       </div>
     </div>
   </header>

@@ -1,24 +1,37 @@
 <script setup>
-const games = [
+const { $axios } = useNuxtApp()
+
+const games = ref([
   {
-    title: 'Tic-Tac-Toe',
+    name: 'Tic-Tac-Toe',
     description: 'A classic game of strategy. Get 3 in a row and win!',
     players: 2,
-    image: '/tic_tac_toe.png',
+    image: 'games/tic_tac_toe.png',
   },
   {
-    title: 'Rock Paper Scissors',
+    name: 'Rock Paper Scissors',
     description: 'Simple rules, endless fun. Choose wisely!',
     players: 2,
-    image: '/rock_paper_scissors.png',
+    image: 'games/rock_paper_scissors.png',
   },
   {
-    title: 'Connect Four',
+    name: 'Connect Four',
     description: 'Drop your discs and be the first to get four in a row!',
     players: 2,
-    image: '/connect_four.png',
+    image: 'games/connect_four.png',
   },
-]
+])
+
+const fetchGames = async () => {
+  try {
+    const response = await $axios.get('/games/list')
+    games.value = response.data
+  } catch (error) {
+    console.error('Failed to fetch games:', error)
+  }
+}
+
+onMounted(fetchGames)
 </script>
 
 <template>
@@ -38,7 +51,7 @@ const games = [
       </div>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <GameCard v-for="game in games" :key="game.title" :game="game" />
+        <GameCard v-for="game in games" :key="game.name" :game="game" />
       </div>
     </div>
   </section>
