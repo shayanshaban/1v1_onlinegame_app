@@ -14,7 +14,7 @@
           <!-- Full Name -->
           <div>
             <label for="username" class="block text-sm font-medium text-[#F5F7FF] mb-2">
-              Full Name
+              User Name
             </label>
             <input
               id="username"
@@ -60,12 +60,12 @@
 
           <!-- Confirm Password -->
           <div>
-            <label for="confirmPassword" class="block text-sm font-medium text-[#F5F7FF] mb-2">
+            <label for="password_confirmation" class="block text-sm font-medium text-[#F5F7FF] mb-2">
               Confirm Password
             </label>
             <input
-              id="confirmPassword"
-              v-model="form.confirmPassword"
+              id="password_confirmation"
+              v-model="form.password_confirmation"
               type="password"
               required
               minlength="8"
@@ -157,7 +157,7 @@ const form = reactive({
   username: '',
   email: '',
   password: '',
-  confirmPassword: '',
+  password_confirmation: '',
 })
 
 const isLoading = ref(false)
@@ -167,7 +167,7 @@ const successMessage = ref('')
 const { $axios } = useNuxtApp()
 
 const validateForm = () => {
-  if (form.password !== form.confirmPassword) {
+  if (form.password !== form.password_confirmation) {
     errorMessage.value = 'Passwords do not match'
     return false
   }
@@ -193,6 +193,7 @@ const handleRegister = async () => {
       username: form.username,
       email: form.email,
       password: form.password,
+      password_confirmation: form.password_confirmation,
     })
 
     // Store JWT token in cookie

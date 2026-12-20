@@ -10,6 +10,10 @@ export default defineNuxtConfig({
     public: {
       apiBaseUrl: '',
       apiBaseUrlFree: '',
+      reverbAppKey: '',
+      reverbHost: '',
+      reverbPort: '',
+      reverbScheme: '',
     },
   },
 

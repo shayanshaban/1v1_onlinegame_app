@@ -3,8 +3,8 @@ const { $axios } = useNuxtApp()
 const links = [
   { label: 'Home', href: '/', active: true },
   { label: 'Games', href: '#games', active: false },
-  { label: 'Leaderboard', href: '#', active: false },
-  { label: 'Profile', href: '#', active: false },
+  // { label: 'Leaderboard', href: '#', active: false },
+  // { label: 'Profile', href: '#', active: false },
 ]
 
 const mobileOpen = ref(false)
@@ -62,7 +62,7 @@ const handleLogout = async () => {
           </div>
           <!-- Authenticated -->
           <div v-else class="flex items-center gap-3">
-            <a href="#" class="rounded-xl border border-white/15 px-5 py-2 text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
+            <a href="/account" class="rounded-xl border border-white/15 px-5 py-2 text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
               <svg class="w-4 h-4 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
               </svg>
@@ -111,11 +111,11 @@ const handleLogout = async () => {
         </template>
         <!-- Authenticated -->
         <template v-else>
-          <a href="#" class="flex-1 rounded-xl border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
+          <a href="/account" class="flex-1 rounded-xl border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:border-violet-400/60 hover:bg-white/5">
             <svg class="w-4 h-4 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
             </svg>
-            Menu
+            Account
           </a>
           <button
             @click="handleLogout"

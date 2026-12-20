@@ -22,7 +22,7 @@ defineProps({
           {{ game.player_count }} Players
         </span>
 
-        <a href="#" class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-dark">
+        <a :href="game.href" class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-dark">
           Play Online
           <img src="/icons/arrow.svg" alt="">
         </a>
