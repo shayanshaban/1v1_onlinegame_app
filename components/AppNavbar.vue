@@ -1,11 +1,16 @@
 <script setup>
 const { $axios } = useNuxtApp()
+const route = useRoute()
 const links = [
-  { label: 'Home', href: '/', active: true },
-  { label: 'Games', href: '#games', active: false },
-  // { label: 'Leaderboard', href: '#', active: false },
+  { label: 'Home', href: '/', active: false },
+  // { label: 'Games', href: '#games', active: false },
+  { label: 'Leaderboard', href: '/leader_board', active: false },
   // { label: 'Profile', href: '#', active: false },
 ]
+
+const isActive = (href) => {
+  return route.path === href
+}
 
 const mobileOpen = ref(false)
 
@@ -42,7 +47,7 @@ const handleLogout = async () => {
           <a
             :href="link.href"
             class="border-b-2 pb-1 text-sm font-medium transition-colors"
-            :class="link.active
+            :class="isActive(link.href)
               ? 'border-violet-400 text-white'
               : 'border-transparent text-slate-400 hover:text-white'"
           >
@@ -96,7 +101,7 @@ const handleLogout = async () => {
           <a
             :href="link.href"
             class="block rounded-lg px-3 py-2 text-sm font-medium"
-            :class="link.active ? 'bg-white/5 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'"
+            :class="isActive(link.href) ? 'bg-white/5 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'"
             @click="mobileOpen = false"
           >
             {{ link.label }}
